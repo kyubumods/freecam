@@ -1,0 +1,10 @@
+id = "freecam"
+name = "Freecam"
+version = "0.1.0"
+authors = ["Penchev"]
+kyubu = "^1.7"
+sides = ["client"]
+description = "Hides the HUD with F3 and opens a camera panel with F4: a free, locked, following or turning camera."
+
+[native]
+client = "bin/freecam.dll"

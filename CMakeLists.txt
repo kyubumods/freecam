@@ -1,0 +1,15 @@
+# freecam, built against a Kyubu checkout: cmake -S <kyubu> -B build -DKYUBU_MODS=<this folder> (README.md).
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  message(FATAL_ERROR "Build this mod through a Kyubu checkout: cmake -S <kyubu> -B build -DKYUBU_MODS=${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
+kyubu_native_mod(gameplay-mods ${CMAKE_CURRENT_SOURCE_DIR} freecam freecam/src/main.cpp)
+target_include_directories(freecam PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/freecam/src)
+if(KYUBU_BUILD_TESTS)
+  add_executable(freecam_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_camera.cpp ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_path.cpp)
+  target_include_directories(freecam_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/freecam/src ${TP}/doctest)
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")   # the flags the mod's DLL is built with
+    target_compile_options(freecam_tests PRIVATE -msse2 -mfpmath=sse)
+  endif()
+  target_link_libraries(freecam_tests PRIVATE ${KYUBU_STATIC_LINK})
+  add_test(NAME freecam_tests COMMAND freecam_tests)
+endif()
